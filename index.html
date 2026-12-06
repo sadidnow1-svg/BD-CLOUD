@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0d17">
+<title>CloudPlay</title>
+<style>
+:root{--bg:#0b0d17;--s1:#141828;--s2:#1d2240;--fg:#f2f4fb;--mut:#8a93ad;--a1:#7c5cff;--a2:#22d3ee;--grad:linear-gradient(135deg,var(--a1),var(--a2))}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-top:env(safe-area-inset-top);padding-bottom:calc(76px + env(safe-area-inset-bottom));overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;position:sticky;top:env(safe-area-inset-top);background:linear-gradient(var(--bg) 70%,transparent);z-index:5}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{background:var(--s1);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--mut)}
+h2{font-size:17px;margin:22px 16px 10px}
+.hero{margin:4px 16px 6px;border-radius:28px;min-height:230px;position:relative;overflow:hidden;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 18px 40px -18px #000}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a 0%,transparent 65%)}
+.hero>*{position:relative;z-index:1}.hero .big{position:absolute;right:6px;top:-4px;font-size:140px;filter:drop-shadow(0 12px 18px #0006)}
+.badge{align-self:flex-start;background:#ffffff26;backdrop-filter:blur(8px);border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;margin-bottom:8px}
+.hero h1{margin:0;font-size:26px;line-height:1.15}.hero p{margin:4px 0 14px;color:#ffffffd0;font-size:13px}
+.cta{align-self:flex-start;background:#fff;color:#111;font-weight:700;border-radius:99px;padding:11px 26px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:var(--s1);color:var(--mut);padding:8px 16px;border-radius:99px;font-weight:600}.chip.on{background:var(--grad);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 16px}
+.card{background:var(--s1);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .15s}.card:active{transform:scale(.97)}
+.cover{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;font-size:72px;position:relative}
+.cover .tag{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;background:#0008;padding:3px 9px;border-radius:99px}
+.meta{padding:10px 12px 13px}.meta b{display:block;font-size:14px}.meta span{font-size:12px;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:50px 24px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:flex;background:#141828ee;backdrop-filter:blur(16px);padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:10;border-top:1px solid #ffffff10}
+.tab{flex:1;background:none;font-size:11px;color:var(--mut);display:flex;flex-direction:column;gap:2px;align-items:center}.tab i{font-style:normal;font-size:21px}.tab.on{color:#fff}
+.scrim{position:fixed;inset:0;background:#000a;opacity:0;pointer-events:none;transition:.25s;z-index:19}.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--s1);border-radius:28px 28px 0 0;transform:translateY(110%);transition:transform .3s;z-index:20;padding:0 0 calc(18px + env(safe-area-inset-bottom));overflow:hidden}.sheet.on{transform:none}
+.sheet .banner{height:150px;display:flex;align-items:center;justify-content:center;font-size:84px}
+.sheet .body{padding:16px 20px 0}.sheet h3{margin:0 0 4px;font-size:22px}.sheet p{color:var(--mut);margin:8px 0 14px}
+.row{display:flex;gap:10px;margin-top:14px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tags span{background:var(--s2);padding:4px 11px;border-radius:99px;font-size:12px}
+.info{display:flex;gap:8px;margin:12px 0}.info div{flex:1;background:var(--s2);border-radius:14px;padding:10px;font-size:12px;color:var(--mut)}.info b{display:block;color:var(--fg);font-size:13px}
+.primary{flex:1;background:var(--grad);padding:15px;border-radius:16px;font-weight:700;font-size:16px}.heart{width:54px;background:var(--s2);border-radius:16px;font-size:20px}
+.auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:28px;background:radial-gradient(circle at 80% 0%,#7c5cff55,transparent 55%),radial-gradient(circle at 0% 100%,#22d3ee33,transparent 50%)}
+.auth h1{font-size:34px;margin:0 0 6px}.auth p{color:var(--mut);margin:0 0 28px}
+.auth input{width:100%;background:var(--s1);border:1px solid #ffffff14;color:var(--fg);border-radius:16px;padding:15px;margin-bottom:12px;font:inherit}
+.prof{margin:16px;background:var(--s1);border-radius:22px;padding:20px;text-align:center}.avatar{width:72px;height:72px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:32px;margin:0 auto 10px}
+#loading{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px;text-align:center}
+#loading .ico{font-size:90px;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-10px)}}
+.steps{display:flex;flex-direction:column;gap:10px;text-align:left;min-width:230px}.steps div{opacity:.4;transition:.3s}.steps .done{opacity:1}.steps .done:before{content:"✓ ";color:#4ade80}.steps div:not(.done):before{content:"○ "}
+.bar{width:230px;height:5px;background:#ffffff22;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff;transition:width .6s}
+#player{position:fixed;inset:0;background:#000;z-index:30;touch-action:none;user-select:none;-webkit-user-select:none}
+#video{width:100%;height:100%;object-fit:contain;background:#000}
+#controls{position:absolute;inset:0;pointer-events:none}#controls>*{pointer-events:auto}
+.stick{position:absolute;left:6%;bottom:12%;width:130px;height:130px;border-radius:50%;background:#ffffff1a;border:2px solid #ffffff30}
+.stick i{position:absolute;left:35px;top:35px;width:60px;height:60px;border-radius:50%;background:#ffffffaa}
+.cbtn{position:absolute;border-radius:50%;background:#ffffff2a;border:2px solid #ffffff40;display:grid;place-items:center;font-weight:700;font-size:18px;backdrop-filter:blur(4px)}.cbtn.on{background:#ffffff77}
+#menuBtn{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;background:#0009;font-size:20px;z-index:3}
+#menu{position:absolute;left:10px;top:64px;background:#141828f2;border-radius:16px;padding:6px;z-index:3;min-width:190px}#menu button{display:block;width:100%;text-align:left;background:none;padding:12px 14px;border-radius:10px}#menu button:active{background:var(--s2)}
+#ping{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));background:#0009;border-radius:99px;padding:4px 10px;font-size:12px;z-index:3}
+#rotate{position:absolute;inset:0;background:#000d;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:4;font-size:18px}#rotate b{font-size:56px}
+@media (orientation:portrait){#rotate{display:flex}}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#1d2240;border:1px solid #ffffff1a;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;z-index:60;max-width:88%;text-align:center;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<section id="auth" class="auth">
+  <h1>☁️ <span class="logo" style="font-size:34px">CloudPlay</span></h1>
+  <p>আপনার ফোনেই খেলুন পিসির সেরা গেম</p>
+  <input id="u" placeholder="ইউজারনেম" autocomplete="username">
+  <input id="p" type="password" placeholder="পাসওয়ার্ড" autocomplete="current-password">
+  <button class="primary" id="loginBtn" style="width:100%">লগইন</button>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="logo">CloudPlay</div><div class="pill" id="who"></div></header>
+  <main id="view"></main>
+  <nav class="tabbar">
+    <button class="tab on" data-tab="home"><i>🏠</i>হোম</button>
+    <button class="tab" data-tab="lib"><i>❤️</i>পছন্দের</button>
+    <button class="tab" data-tab="me"><i>👤</i>প্রোফাইল</button>
+  </nav>
+</div>
+
+<div class="scrim" id="scrim"></div><section class="sheet" id="sheet"></section>
+
+<div id="loading" hidden>
+  <div class="ico" id="lIco"></div><h2 id="lTitle" style="margin:0"></h2>
+  <div class="bar"><i id="lBar"></i></div>
+  <div class="steps"><div>GPU সার্ভার বরাদ্দ হচ্ছে</div><div>গেম চালু হচ্ছে</div><div>স্ট্রিম সংযোগ হচ্ছে</div></div>
+</div>
+
+<div id="player" hidden>
+  <video id="video" autoplay playsinline muted></video>
+  <div id="controls"></div>
+  <button id="menuBtn">⋯</button><div id="ping"></div>
+  <div id="menu" hidden>
+    <button data-m="fs">⛶ ফুলস্ক্রিন</button>
+    <button data-m="ctl">🎮 কন্ট্রোল দেখান/লুকান</button>
+    <button data-m="exit" style="color:#f87171">⏻ গেম থেকে বের হন</button>
+  </div>
+  <div id="rotate"><b>📱↻</b>ফোন আড়াআড়ি করে ধরুন</div>
+</div>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let token = store.get('token', null), user = store.get('user', ''), games = [], profiles = {};
+let tab = 'home', cat = 'সব', favs = new Set(store.get('favs', []));
+let sessionId = null, ws, pc, dc, wake, pingT, loadT, stopping = false, lookCfg = null;
+
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3200); }
+
+async function api(path, opt = {}) {
+  const r = await fetch(path, { ...opt, headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token } });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) { logout(); throw new Error('সেশন শেষ, আবার লগইন করুন'); }
+  if (!r.ok) throw new Error(data.error || 'কিছু একটা ভুল হয়েছে');
+  return data;
+}
+
+// ---------- Auth ----------
+$('#loginBtn').onclick = async () => {
+  const r = await fetch('/api/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ username: $('#u').value.trim(), password: $('#p').value }) });
+  if (!r.ok) return toast('ভুল ইউজারনেম বা পাসওয়ার্ড');
+  token = (await r.json()).token; user = $('#u').value.trim(); store.set('token', token); store.set('user', user);
+  boot();
+};
+function logout() { token = null; store.set('token', null); $('#app').hidden = true; $('#auth').hidden = false; }
+
+async function boot() {
+  if (!token) return;
+  try {
+    const d = await api('/api/games'); games = d.games; profiles = d.profiles;
+    $('#auth').hidden = true; $('#app').hidden = false; $('#who').textContent = '👤 ' + user; render();
+  } catch (e) { toast(e.message); }
+}
+
+// ---------- Catalog UI ----------
+const bg = g => g.cover ? `background:url('${esc(g.cover)}') center/cover` : `background:linear-gradient(145deg,${esc(g.accent?.[0] || '#7c5cff')},${esc(g.accent?.[1] || '#22d3ee')})`;
+const card = g => `<div class="card" data-game="${esc(g.id)}"><div class="cover" style="${bg(g)}">${g.cover ? '' : esc(g.emoji)}<span class="tag">${esc(g.tags?.[0] || '')}</span></div><div class="meta"><b>${esc(g.title)}</b><span>${esc(g.genre)}</span></div></div>`;
+
+function render() {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === tab));
+  const v = $('#view');
+  if (tab === 'me') {
+    v.innerHTML = `<div class="prof"><div class="avatar">🎮</div><b>${esc(user)}</b><p style="color:var(--mut)">${games.length}টি গেম উপলব্ধ</p><button class="primary" style="width:100%" id="lo">লগআউট</button></div>`;
+    $('#lo').onclick = logout; return;
+  }
+  if (tab === 'lib') {
+    const l = games.filter(g => favs.has(g.id));
+    v.innerHTML = `<h2>❤️ পছন্দের গেম</h2>` + (l.length ? `<div class="grid">${l.map(card).join('')}</div>` : `<div class="empty">এখনও কিছু নেই।<br>গেমের ডিটেইলসে ❤️ চাপুন।</div>`);
+    return;
+  }
+  const f = games.find(g => g.featured) || games[0];
+  const cats = ['সব', ...new Set(games.flatMap(g => g.tags || []))];
+  const list = games.filter(g => cat === 'সব' || (g.tags || []).includes(cat));
+  v.innerHTML = (f ? `<div class="hero" style="${bg(f)}" data-game="${esc(f.id)}"><div class="big">${f.cover ? '' : esc(f.emoji)}</div><span class="badge">🔥 ফিচার্ড</span><h1>${esc(f.title)}</h1><p>${esc(f.tagline)}</p><button class="cta">এখনই খেলুন ▶</button></div>` : '')
+    + `<h2>গেম লাইব্রেরি</h2><div class="chips">${cats.map(c => `<button class="chip ${c === cat ? 'on' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="grid" style="margin-top:14px">${list.map(card).join('')}</div>`;
+}
+$('#view').onclick = e => {
+  const c = e.target.closest('[data-cat]'); if (c) { cat = c.dataset.cat; return render(); }
+  const g = e.target.closest('[data-game]'); if (g) openSheet(g.dataset.game);
+};
+document.querySelector('.tabbar').onclick = e => { const t = e.target.closest('.tab'); if (t) { tab = t.dataset.tab; render(); scrollTo(0, 0); } };
+
+function openSheet(id) {
+  const g = games.find(x => x.id === id); if (!g) return;
+  const p = profiles[g.controls] || {};
+  $('#sheet').innerHTML = `<div class="banner" style="${bg(g)}">${g.cover ? '' : esc(g.emoji)}</div><div class="body"><h3>${esc(g.title)}</h3><div class="tags">${(g.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div><p>${esc(g.tagline)}</p>
+  <div class="info"><div>কন্ট্রোল<b>${esc(p.name || 'টাচ')}</b></div><div>স্ট্রিম<b>1080p · 60fps</b></div></div>
+  <div class="row"><button class="heart" id="fav">${favs.has(g.id) ? '❤️' : '🤍'}</button><button class="primary" id="go">▶ খেলা শুরু করুন</button></div></div>`;
+  $('#sheet').classList.add('on'); $('#scrim').classList.add('on');
+  $('#fav').onclick = () => { favs.has(g.id) ? favs.delete(g.id) : favs.add(g.id); store.set('favs', [...favs]); $('#fav').textContent = favs.has(g.id) ? '❤️' : '🤍'; };
+  $('#go').onclick = () => play(g);
+}
+const closeSheet = () => { $('#sheet').classList.remove('on'); $('#scrim').classList.remove('on'); };
+$('#scrim').onclick = closeSheet;
+
+// ---------- Launch flow ----------
+function step(n) {
+  document.querySelectorAll('.steps div').forEach((d, i) => d.classList.toggle('done', i < n));
+  $('#lBar').style.width = (n / 3 * 100) + '%';
+}
+function hideLoading() { clearTimeout(loadT); $('#loading').hidden = true; }
+
+async function play(g) {
+  closeSheet();
+  const fsReq = document.documentElement.requestFullscreen?.().then(() => screen.orientation?.lock?.('landscape')).catch(() => {}); // must run inside the tap gesture
+  $('#lIco').textContent = g.cover ? '🎮' : g.emoji; $('#lTitle').textContent = g.title;
+  $('#loading').style.background = `linear-gradient(160deg,${g.accent?.[0] || '#7c5cff'},#0b0d17 70%)`;
+  $('#loading').hidden = false; step(0);
+  try {
+    const s = await api('/api/sessions', { method: 'POST', body: JSON.stringify({ gameId: g.id }) });
+    sessionId = s.sessionId; step(2);
+    await fsReq;
+    $('#player').hidden = false; buildControls(profiles[g.controls] || {});
+    navigator.wakeLock?.request('screen').then(l => wake = l).catch(() => {});
+    loadT = setTimeout(() => { toast('সংযোগে বেশি সময় লাগছে, আবার চেষ্টা করুন'); stop(); }, 40000);
+    await connect(); step(2);
+  } catch (e) { toast(e.message); await stop(); }
+}
+
+async function endSession() { if (!sessionId) return; const id = sessionId; sessionId = null; try { await api('/api/sessions/' + id, { method: 'DELETE' }); } catch {} }
+
+async function stop() {
+  if (stopping) return; stopping = true;
+  clearInterval(pingT); hideLoading();
+  try { ws?.close(); pc?.close(); } catch {}
+  ws = pc = dc = null; $('#video').srcObject = null; $('#player').hidden = true; $('#menu').hidden = true;
+  try { wake?.release(); if (document.fullscreenElement) await document.exitFullscreen(); screen.orientation?.unlock?.(); } catch {}
+  await endSession(); stopping = false;
+}
+
+// ---------- WebRTC (host = offerer, browser answers) ----------
+async function connect() {
+  const iceServers = await api('/api/ice');
+  ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/signal?token=${token}&session=${sessionId}`);
+  pc = new RTCPeerConnection({ iceServers });
+  const pending = []; let chain = Promise.resolve();
+  const mine = pc;
+
+  pc.ondatachannel = e => { dc = e.channel; };
+  pc.ontrack = e => { const v = $('#video'); v.srcObject = e.streams[0]; v.muted = false; v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); };
+  pc.onicecandidate = e => { if (e.candidate && ws?.readyState === 1) ws.send(JSON.stringify({ type: 'candidate', candidate: { candidate: e.candidate.candidate, sdpMLineIndex: e.candidate.sdpMLineIndex } })); };
+  pc.onconnectionstatechange = () => { if (mine === pc && pc.connectionState === 'failed') { toast('সংযোগ ব্যর্থ হয়েছে'); stop(); } };
+  ws.onclose = e => { if (e.code === 4401 || e.code === 4502) { toast('সার্ভারের সাথে সংযোগ করা যায়নি'); stop(); } };
+  ws.onmessage = ({ data }) => { chain = chain.then(() => handle(JSON.parse(data))).catch(console.error); };
+  async function handle(m) {
+    if (m.type === 'offer') {
+      await pc.setRemoteDescription({ type: 'offer', sdp: m.sdp });
+      await pc.setLocalDescription(await pc.createAnswer());
+      ws.send(JSON.stringify({ type: 'answer', sdp: pc.localDescription.sdp }));
+      while (pending.length) await pc.addIceCandidate(pending.shift());
+    } else if (m.type === 'candidate') {
+      pc.remoteDescription ? await pc.addIceCandidate(m.candidate) : pending.push(m.candidate);
+    } else if (m.type === 'error') { toast('স্ট্রিমার ত্রুটি: ' + m.message); stop(); }
+  }
+}
+$('#video').onplaying = () => {
+  hideLoading(); step(3);
+  clearInterval(pingT);
+  pingT = setInterval(async () => {
+    try { (await pc.getStats()).forEach(r => { if (r.type === 'candidate-pair' && r.state === 'succeeded' && r.currentRoundTripTime != null) $('#ping').textContent = '📶 ' + Math.round(r.currentRoundTripTime * 1000) + ' ms'; }); } catch {}
+  }, 2000);
+};
+
+// ---------- In-game menu ----------
+$('#menuBtn').onclick = () => { $('#menu').hidden = !$('#menu').hidden; };
+$('#menu').onclick = e => {
+  const m = e.target.dataset.m; $('#menu').hidden = true;
+  if (m === 'exit') stop();
+  if (m === 'ctl') $('#controls').hidden = !$('#controls').hidden;
+  if (m === 'fs') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.().catch(() => {});
+};
+
+// ---------- Touch controls built from the game's control profile ----------
+const send = o => { if (dc?.readyState === 'open') dc.send(JSON.stringify(o)); };
+
+function buildControls(p) {
+  const box = $('#controls'); box.innerHTML = ''; box.hidden = false; lookCfg = p.look || null;
+  if (p.stick) {
+    const st = document.createElement('div'); st.className = 'stick'; st.innerHTML = '<i></i>'; box.append(st);
+    const knob = st.firstChild, keys = p.stick, held = {}; let id = null;
+    const set = (code, d) => { if (!!held[code] !== d) { held[code] = d; send({ t: 'key', code, down: d }); } };
+    const upd = (x, y) => { knob.style.transform = `translate(${x * 38}px,${y * 38}px)`; set(keys.up, y < -.35); set(keys.down, y > .35); set(keys.left, x < -.35); set(keys.right, x > .35); };
+    const pos = t => { const r = st.getBoundingClientRect(); let x = (t.clientX - r.left - r.width / 2) / (r.width / 2), y = (t.clientY - r.top - r.height / 2) / (r.height / 2); const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } return [x, y]; };
+    st.ontouchstart = e => { id = e.changedTouches[0].identifier; upd(...pos(e.changedTouches[0])); e.preventDefault(); };
+    st.ontouchmove = e => { const t = [...e.changedTouches].find(t => t.identifier === id); if (t) { upd(...pos(t)); e.preventDefault(); } };
+    st.ontouchend = st.ontouchcancel = () => { id = null; upd(0, 0); };
+  }
+  (p.buttons || []).forEach(b => {
+    const d = document.createElement('div'); d.className = 'cbtn'; d.textContent = b.label;
+    const s = b.size || 60; d.style.cssText = `right:${b.right}%;bottom:${b.bottom}%;width:${s}px;height:${s}px`;
+    const msg = down => b.mouse != null ? { t: 'mbtn', button: b.mouse, down } : { t: 'key', code: b.key, down };
+    d.ontouchstart = e => { send(msg(true)); d.classList.add('on'); e.preventDefault(); };
+    d.ontouchend = d.ontouchcancel = () => { send(msg(false)); d.classList.remove('on'); };
+    box.append(d);
+  });
+}
+
+// Camera look: drag on the right side of the screen; optional tap = click
+let lid = null, lx = 0, ly = 0, lmoved = false;
+const vid = $('#video');
+vid.ontouchstart = e => { if (!lookCfg || lid !== null) return; const t = e.changedTouches[0]; if (t.clientX > innerWidth * (lookCfg.minX ?? .45)) { lid = t.identifier; lx = t.clientX; ly = t.clientY; lmoved = false; } };
+vid.ontouchmove = e => { for (const t of e.changedTouches) if (t.identifier === lid) { const k = lookCfg?.sens ?? 1.5; send({ t: 'mouse', dx: Math.round((t.clientX - lx) * k), dy: Math.round((t.clientY - ly) * k) }); lx = t.clientX; ly = t.clientY; lmoved = true; } e.preventDefault(); };
+vid.ontouchend = vid.ontouchcancel = e => { for (const t of e.changedTouches) if (t.identifier === lid) { if (!lmoved && lookCfg?.tap != null) send({ t: 'click', button: lookCfg.tap }); lid = null; } };
+
+boot();
+</script>
+</body>
+</html>

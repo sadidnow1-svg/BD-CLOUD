@@ -1,0 +1,52 @@
+{
+  "profiles": {
+    "shooter3p": {
+      "name": "থার্ড-পারসন শুটার",
+      "stick": { "up": "KeyW", "down": "KeyS", "left": "KeyA", "right": "KeyD" },
+      "look": { "sens": 1.6, "minX": 0.45, "tap": null },
+      "buttons": [
+        { "label": "🔫", "mouse": 0, "right": 6,  "bottom": 36, "size": 72 },
+        { "label": "🎯", "mouse": 2, "right": 20, "bottom": 52, "size": 56 },
+        { "label": "⤒",  "key": "Space",     "right": 20, "bottom": 18, "size": 60 },
+        { "label": "⇧",  "key": "ShiftLeft", "right": 5,  "bottom": 12, "size": 52 },
+        { "label": "E",  "key": "KeyE",      "right": 33, "bottom": 12, "size": 52 },
+        { "label": "F",  "key": "KeyF",      "right": 33, "bottom": 32, "size": 52 },
+        { "label": "R",  "key": "KeyR",      "right": 44, "bottom": 20, "size": 48 },
+        { "label": "☰",  "key": "Escape",    "right": 3,  "bottom": 82, "size": 44 }
+      ]
+    },
+    "sandbox": {
+      "name": "স্যান্ডবক্স / ব্লক বিল্ডার",
+      "stick": { "up": "KeyW", "down": "KeyS", "left": "KeyA", "right": "KeyD" },
+      "look": { "sens": 1.4, "minX": 0.45, "tap": null },
+      "buttons": [
+        { "label": "⛏", "mouse": 0, "right": 8,  "bottom": 38, "size": 72 },
+        { "label": "🧱", "mouse": 2, "right": 22, "bottom": 54, "size": 56 },
+        { "label": "⤒",  "key": "Space",       "right": 21, "bottom": 18, "size": 60 },
+        { "label": "⇩",  "key": "ShiftLeft",   "right": 6,  "bottom": 12, "size": 52 },
+        { "label": "»",  "key": "ControlLeft", "right": 34, "bottom": 14, "size": 52 },
+        { "label": "🎒", "key": "KeyE",        "right": 34, "bottom": 34, "size": 52 },
+        { "label": "Q",  "key": "KeyQ",        "right": 45, "bottom": 22, "size": 46 },
+        { "label": "☰",  "key": "Escape",      "right": 3,  "bottom": 82, "size": 44 }
+      ]
+    }
+  },
+  "games": [
+    {
+      "id": "gta5", "enabled": true, "featured": true,
+      "title": "Grand Theft Auto V", "genre": "Action · Open World",
+      "tagline": "লস সান্তোসের রাস্তায় লিখুন আপনার নিজের গল্প।",
+      "emoji": "🚗", "accent": ["#f59e0b", "#ef4444"], "cover": "",
+      "tags": ["অ্যাকশন", "ওপেন ওয়ার্ল্ড"], "controls": "shooter3p",
+      "launch": { "type": "steam", "appid": 271590, "process": "GTA5.exe" }
+    },
+    {
+      "id": "minecraft", "enabled": true,
+      "title": "Minecraft", "genre": "Sandbox · Adventure",
+      "tagline": "ব্লক দিয়ে গড়ুন আপনার নিজের দুনিয়া।",
+      "emoji": "⛏️", "accent": ["#22c55e", "#0ea5e9"], "cover": "",
+      "tags": ["স্যান্ডবক্স", "অ্যাডভেঞ্চার"], "controls": "sandbox",
+      "launch": { "type": "exe", "path": "C:\\Program Files (x86)\\Minecraft Launcher\\MinecraftLauncher.exe", "process": "javaw.exe" }
+    }
+  ]
+}
